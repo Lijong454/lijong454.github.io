@@ -161,7 +161,7 @@ input[type=time] { background: var(--panel-2); border: 1px solid var(--line); bo
 .bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: var(--ink); background-size: cover; background-position: center; transition: background .4s; }
 .bg canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .bg .shade { position: absolute; inset: 0; background: rgba(10,14,17,var(--shade, 0)); transition: background .4s; }
-#scr-setup, #scr-on { position: relative; z-index: 1; }
+#scr-setup, #scr-on, #scr-morning { position: relative; z-index: 1; }
 .card { background: rgba(23,33,39,.80); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
 .btn:not(.primary) { background: rgba(23,33,39,.72); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 .ring { background: rgba(12,16,20,.74); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
@@ -173,6 +173,51 @@ input[type=time] { background: var(--panel-2); border: 1px solid var(--line); bo
 .bgopt i.plus { display: grid; place-items: center; font-style: normal; font-size: 22px; color: var(--muted); background: var(--panel-2); }
 .bgopt[aria-pressed="true"] { color: var(--text); }
 .bgopt[aria-pressed="true"] i { outline: 2px solid var(--lamp); outline-offset: 2px; }
+
+/* ---------- Morning screen ---------- */
+.morning { max-width: 520px; margin: 0 auto; display: grid; gap: 14px; padding-block: 8px 24px; }
+.morning .mtop { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.morning h1 { margin: 0; font-size: 30px; font-weight: 600; line-height: 1.25; }
+.morning .mdate { margin: 2px 0 0; color: var(--muted); font-size: 15px; }
+.mcard { background: rgba(23,33,39,.82); border: 1px solid var(--line); border-radius: 18px; padding: 18px; display: grid; gap: 12px; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.mlabel { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; font-weight: 600; letter-spacing: .12em; color: var(--muted); }
+.mlabel em { font-style: normal; letter-spacing: 0; font-weight: 500; }
+.mhero { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.mtemp { font-family: var(--f-clock); font-weight: 200; font-size: clamp(64px, 18vw, 92px); line-height: 1; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.mcond { display: grid; gap: 2px; font-size: 16px; }
+.mcond span { color: var(--muted); font-size: 14px; }
+.mtiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 360px) { .mtiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.mtile { background: var(--panel-2); border-radius: 12px; padding: 10px 12px; display: grid; gap: 2px; min-width: 0; }
+.mtile span { font-size: 12px; color: var(--muted); }
+.mtile b { font-family: var(--f-clock); font-weight: 300; font-size: 17px; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mtip { margin: 0; font-size: 15px; }
+.mwear { display: grid; gap: 2px; }
+.mwear b { font-size: 22px; font-weight: 600; }
+.mwear span { color: var(--muted); font-size: 14px; }
+.mband, .mband-l { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+.mband i { height: 8px; border-radius: 4px; background: var(--line); }
+.mband i.on { background: var(--lamp); }
+.mband-l { font-size: 11px; color: var(--muted); text-align: center; }
+.mband-l .on { color: var(--lamp); font-weight: 600; }
+.mair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.mair > div { background: var(--panel-2); border-radius: 12px; padding: 12px; display: grid; gap: 4px; }
+.mair span { font-size: 12px; color: var(--muted); }
+.mair b { font-size: 20px; font-weight: 600; }
+.mair small { font-family: var(--f-clock); color: var(--muted); font-size: 12px; }
+.dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.msleep-big { font-family: var(--f-clock); font-weight: 200; font-size: 48px; letter-spacing: -.04em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.msleep-big small { font-size: .42em; letter-spacing: 0; margin: 0 .25em 0 .05em; }
+.mrow3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; text-align: center; }
+.mrow3 div { display: grid; gap: 2px; }
+.mrow3 span { font-size: 12px; color: var(--muted); }
+.mrow3 b { font-family: var(--f-clock); font-weight: 400; font-size: 16px; }
+.mbars { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; height: 104px; }
+.mbars div { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; }
+.mbars i { width: 100%; border-radius: 5px; background: #2f3f47; }
+.mbars i.on { background: var(--lamp); }
+.mbars span { font-size: 11px; color: var(--muted); }
+.mmsg { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
 
 @media (prefers-reduced-motion: reduce) {
   .ring.flash { animation-duration: 2s; }
@@ -263,6 +308,7 @@ img { max-width: 100%; }
     </div>
     <input type="file" id="bg-file" accept="image/*" hidden>
     <div class="opt"><span>소리 확인</span><button class="btn" id="test">알람 미리 듣기</button></div>
+    <div class="opt"><span>아침 화면<span class="hint">알람을 멈추면 날씨·옷차림·미세먼지·수면 기록이 떠요</span></span><button class="btn" id="preview-morning">미리 보기</button></div>
   </section>
 
   <div class="go">
@@ -288,6 +334,23 @@ img { max-width: 100%; }
     <button class="btn" id="to-setup">알람 설정</button>
     <button class="btn" id="disarm">알람 끄기</button>
   </div>
+</main>
+
+<!-- ===== Screen 2b: morning (after the alarm stops) ===== -->
+<main class="morning" id="scr-morning" hidden>
+  <div class="mtop">
+    <span class="pill" id="m-pill">알람 멈춤</span>
+    <span class="note" id="m-place"></span>
+  </div>
+  <div>
+    <h1>좋은 아침이에요</h1>
+    <p class="mdate" id="m-date"></p>
+  </div>
+  <section class="mcard" aria-label="오늘 날씨" id="m-weather"></section>
+  <section class="mcard" aria-label="오늘의 옷차림" id="m-wear" hidden></section>
+  <section class="mcard" aria-label="미세먼지" id="m-air" hidden></section>
+  <section class="mcard" aria-label="수면 기록" id="m-sleep"></section>
+  <button class="btn primary big" id="m-done">알람 설정으로</button>
 </main>
 
 <!-- Edit a day -->
@@ -441,6 +504,7 @@ img { max-width: 100%; }
   function show() {
     $("scr-setup").hidden = view !== "setup";
     $("scr-on").hidden = view !== "on";
+    $("scr-morning").hidden = view !== "morning";
     $("ring").hidden = !ringing;
     $("arm").textContent = armed ? "시계 화면으로" : "알람 켜기";
     $("scr-setup").className = "setup " + S.layout;
@@ -448,6 +512,7 @@ img { max-width: 100%; }
   }
   function armOn() {
     ensureAudio(); armed = true; lastCheck = Date.now(); keepAwake();
+    S.bedAt = Date.now(); locate();
     S.wasArmed = true; save(); view = "on"; $("scr-on").classList.remove("dim"); show();
   }
   function armOff() {
@@ -784,6 +849,7 @@ img { max-width: 100%; }
 
   let sleep = null;
   function startSleep(kind, minutes) {
+    S.bedAt = Date.now(); save();
     ensureAudio(); stopSleep(true);
     // out carries the fade-in/fade-out envelope; level follows the sleep volume bar live
     const level = ctx.createGain(); level.gain.value = S.sleepVol / 100; level.connect(master);
@@ -813,21 +879,24 @@ img { max-width: 100%; }
     $("ring-lab").textContent = label;
     $("ring-time").innerHTML = clockHTML(new Date());
     $("snooze-btn").textContent = `스누즈 ${S.snooze}분`;
+    loadWeather(); // ready by the time the alarm is stopped
     $("ring").classList.toggle("flash", S.flash);
     show(); $("snooze-btn").focus();
     startAlarmSound(S.fade);
     try { S.flash && navigator.vibrate && navigator.vibrate([600, 400, 600, 400, 600]); } catch (e) {}
     clearTimeout(ring.auto);
-    ring.auto = setTimeout(() => dismiss(true), 10 * 60000);
+    ring.auto = setTimeout(() => { snoozeAt = null; recordWake(); dismiss("morning"); }, 10 * 60000);
   }
-  function dismiss(toSetup) {
+  function dismiss(target) {
     ringing = false; clearTimeout(ring.auto); stopAlarmSound();
-    view = toSetup || !armed ? "setup" : "on";
+    if (target === "morning") { openMorning(); return; }
+    view = target || !armed ? "setup" : "on";
     show();
   }
   // snooze keeps the clock screen (another ring is coming); stopping goes to alarm setup
-  $("snooze-btn").onclick = () => { snoozeAt = Date.now() + S.snooze * 60000; dismiss(false); };
-  $("stop-btn").onclick = () => { snoozeAt = null; dismiss(true); };
+  $("snooze-btn").onclick = () => { snoozeAt = Date.now() + S.snooze * 60000; snoozeCount++; dismiss(false); };
+  // stopping shows the morning screen (weather, clothes, air, sleep), then alarm setup
+  $("stop-btn").onclick = () => { snoozeAt = null; recordWake(); dismiss("morning"); };
 
   function check() {
     const now = Date.now();
@@ -1085,6 +1154,173 @@ img { max-width: 100%; }
     cancelAnimationFrame(raf);
     if (!document.hidden && animKind && !(reduceMotion && animKind !== "fireflies")) raf = requestAnimationFrame(frame);
   });
+
+  // ---------- morning screen ----------
+  const LOG_KEY = "seven-mornings-sleep", WX_KEY = "seven-mornings-weather";
+  const SEOUL = { lat: 37.5665, lon: 126.978 };
+  let wx = null, wxLoading = null, wxFailed = false, wakeInfo = null, snoozeCount = 0, sleepLog = [];
+  try { wx = JSON.parse(localStorage.getItem(WX_KEY) || "null"); } catch (e) {}
+  try { sleepLog = JSON.parse(localStorage.getItem(LOG_KEY) || "[]"); } catch (e) {}
+
+  // asked while the person taps "알람 켜기", so the permission prompt has a reason
+  function locate() {
+    try {
+      navigator.geolocation && navigator.geolocation.getCurrentPosition(p => {
+        S.loc = { lat: +p.coords.latitude.toFixed(3), lon: +p.coords.longitude.toFixed(3) }; save();
+      }, () => {}, { timeout: 15000, maximumAge: 6 * 3600000 });
+    } catch (e) {}
+  }
+
+  function getJSON(url) {
+    const c = new AbortController(), t = setTimeout(() => c.abort(), 12000);
+    return fetch(url, { signal: c.signal }).then(r => { clearTimeout(t); if (!r.ok) throw new Error(r.status); return r.json(); });
+  }
+  function loadWeather() {
+    if (wxLoading) return wxLoading;
+    const loc = S.loc || SEOUL, q = `latitude=${loc.lat}&longitude=${loc.lon}&timezone=auto`;
+    wxFailed = false;
+    wxLoading = Promise.all([
+      getJSON(`https://api.open-meteo.com/v1/forecast?${q}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m,is_day&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max,sunrise&forecast_days=1&wind_speed_unit=ms`),
+      getJSON(`https://air-quality-api.open-meteo.com/v1/air-quality?${q}&current=pm10,pm2_5`).catch(() => null)
+    ]).then(([f, a]) => {
+      wx = { at: Date.now(), here: !!S.loc, c: f.current, d: f.daily, air: a && a.current };
+      try { localStorage.setItem(WX_KEY, JSON.stringify(wx)); } catch (e) {}
+    }).catch(() => { wxFailed = true; }).finally(() => {
+      wxLoading = null; if (view === "morning") renderMorning();
+    });
+    return wxLoading;
+  }
+
+  // the stop time is the wake time; bedtime is the last "알람 켜기" or sleep timer
+  function recordWake() {
+    const now = Date.now(), bed = S.bedAt, mins = bed ? Math.round((now - bed) / 60000) : 0;
+    wakeInfo = { at: now, bed, mins: mins >= 60 && mins <= 960 ? mins : null, snz: snoozeCount };
+    if (wakeInfo.mins) {
+      const d = ymd(new Date(now));
+      sleepLog = sleepLog.filter(x => x.d !== d).concat({ d, m: mins }).slice(-14);
+      try { localStorage.setItem(LOG_KEY, JSON.stringify(sleepLog)); } catch (e) {}
+    }
+    S.bedAt = null; snoozeCount = 0; save();
+  }
+
+  function openMorning() {
+    view = "morning"; show(); renderMorning(); scrollTo(0, 0);
+    if (!wx || Date.now() - wx.at > 20 * 60000) loadWeather();
+  }
+
+  const ICONS = {
+    sun: '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/>',
+    moon: '<path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/>',
+    part: '<circle cx="9" cy="9" r="3.2"/><path d="M9 3v1.2M3 9h1.2M4.8 4.8l.9.9M13.2 4.8l-.9.9"/><path d="M8.5 19h9a3.5 3.5 0 0 0 0-7 4.5 4.5 0 0 0-8.6 1.4A2.8 2.8 0 0 0 8.5 19z"/>',
+    cloud: '<path d="M7 18h10.5a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.4 1.8A3.2 3.2 0 0 0 7 18z"/>',
+    fog: '<path d="M4 9h16M6 13h12M4 17h16"/>',
+    rain: '<path d="M7 14h10.5a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.4 1.8A3.2 3.2 0 0 0 7 14z"/><path d="M8 17l-1 3M12 17l-1 3M16 17l-1 3"/>',
+    snow: '<path d="M7 14h10.5a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.4 1.8A3.2 3.2 0 0 0 7 14z"/><path d="M8 18.5h.01M12 18.5h.01M16 18.5h.01M10 21h.01M14 21h.01"/>',
+    storm: '<path d="M7 14h10.5a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.4 1.8A3.2 3.2 0 0 0 7 14z"/><path d="M12.5 15l-2 3.5h3l-2 3.5"/>'
+  };
+  const icon = (k, size) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="var(--lamp)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg>`;
+  function sky(code, day) {
+    if (code === 0) return [day ? "sun" : "moon", "맑음"];
+    if (code === 1) return [day ? "sun" : "moon", "대체로 맑음"];
+    if (code === 2) return ["part", "구름 조금"];
+    if (code === 3) return ["cloud", "흐림"];
+    if (code === 45 || code === 48) return ["fog", "안개"];
+    if (code >= 51 && code <= 57) return ["rain", "이슬비"];
+    if (code >= 61 && code <= 67) return ["rain", "비"];
+    if (code >= 71 && code <= 77) return ["snow", "눈"];
+    if (code >= 80 && code <= 82) return ["rain", "소나기"];
+    if (code === 85 || code === 86) return ["snow", "눈"];
+    if (code >= 95) return ["storm", "뇌우"];
+    return ["cloud", "흐림"];
+  }
+  const deg = n => `${Math.round(n)}°`;
+  const hhmm = iso => (iso || "").slice(11, 16);
+  const windDir = d => ["북", "북동", "동", "남동", "남", "남서", "서", "북서"][Math.round(d / 45) % 8];
+  const uvText = u => u < 3 ? "낮음" : u < 6 ? "보통" : u < 8 ? "높음" : u < 11 ? "매우 높음" : "위험";
+  const GRADES = [["좋음", "#7fb2ff"], ["보통", "#5cc485"], ["나쁨", "#e08a2e"], ["매우 나쁨", "#b8402c"]];
+  const pmGrade = (v, cuts) => cuts.findIndex(c => v <= c) === -1 ? 3 : cuts.findIndex(c => v <= c);
+  const WEAR = [
+    [-5, "두꺼운 패딩", "목도리 · 장갑도 챙기세요", 0], [4, "패딩이나 두꺼운 코트", "목도리가 있으면 좋아요", 0],
+    [8, "코트 · 니트", "얇은 목도리도 괜찮아요", 1], [11, "트렌치코트 · 니트", "아침저녁으로 쌀쌀해요", 2],
+    [16, "가디건 · 맨투맨", "겉옷 하나면 충분해요", 3], [19, "얇은 니트 · 긴팔", "가벼운 겉옷을 챙기세요", 3],
+    [22, "긴팔 · 얇은 셔츠", "겉옷은 없어도 돼요", 4], [27, "반팔 · 얇은 셔츠", "가볍게 입으세요", 4],
+    [99, "민소매 · 반바지", "더위 조심하세요", 4]
+  ];
+  const durText = m => `${Math.floor(m / 60)}<small>시간</small>${pad(m % 60)}<small>분</small>`;
+  const clock = t => { const d = new Date(t); return fmt(d.getHours(), d.getMinutes()); };
+
+  function renderMorning() {
+    const now = new Date();
+    $("m-pill").textContent = wakeInfo ? `알람 멈춤 · ${clock(wakeInfo.at)}` : "아침 화면 미리 보기";
+    $("m-date").textContent = `${now.getMonth() + 1}월 ${now.getDate()}일 ${DAY_FULL[wdIdx(now)]}`;
+    $("m-place").textContent = wx ? (wx.here ? "현재 위치" : "서울 (위치 권한 없음)") : "";
+
+    // O: weather in detail
+    if (!wx) {
+      $("m-weather").innerHTML = `<div class="mlabel">오늘 날씨</div><p class="mmsg">${wxFailed
+        ? "날씨를 불러오지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요."
+        : "날씨를 불러오는 중이에요…"}</p>${wxFailed ? '<button class="btn" id="m-retry">다시 시도</button>' : ""}`;
+      $("m-wear").hidden = $("m-air").hidden = true;
+    } else {
+      const c = wx.c, d = wx.d, [ic, txt] = sky(c.weather_code, c.is_day);
+      const rain = d.precipitation_probability_max[0] ?? 0, uv = d.uv_index_max[0] ?? 0;
+      const mins = Math.round((Date.now() - wx.at) / 60000);
+      const age = mins < 30 ? "" : mins < 120 ? `${mins}분 전` : `${Math.round(mins / 60)}시간 전`;
+      let tip = rain >= 50 ? "비 소식이 있어요. 우산을 챙기세요" : rain >= 30 ? "비가 올 수도 있어요. 작은 우산이 있으면 좋아요" : "우산은 필요 없어요";
+      if (ic === "snow") tip = "눈 소식이 있어요. 미끄럼 조심하세요";
+      if (c.wind_speed_10m >= 7) tip += " · 바람이 강해요";
+      $("m-weather").innerHTML = `<div class="mlabel">오늘 날씨<em>${age}${wxFailed ? " · 새로 받지 못했어요" : ""}</em></div>
+        <div class="mhero">${icon(ic, 60)}<span class="mtemp">${deg(c.temperature_2m)}</span>
+          <div class="mcond">${txt}<span>최고 ${deg(d.temperature_2m_max[0])} · 최저 ${deg(d.temperature_2m_min[0])}</span></div></div>
+        <div class="mtiles">
+          <div class="mtile"><span>체감</span><b>${deg(c.apparent_temperature)}</b></div>
+          <div class="mtile"><span>습도</span><b>${Math.round(c.relative_humidity_2m)}%</b></div>
+          <div class="mtile"><span>바람</span><b>${windDir(c.wind_direction_10m)} ${Math.round(c.wind_speed_10m)}㎧</b></div>
+          <div class="mtile"><span>자외선</span><b>${uvText(uv)} ${Math.round(uv)}</b></div>
+          <div class="mtile"><span>비 올 확률</span><b>${Math.round(rain)}%</b></div>
+          <div class="mtile"><span>일출</span><b>${hhmm(d.sunrise[0])}</b></div>
+        </div>
+        <p class="mtip">${tip}</p>`;
+
+      // B: what to wear, by feels-like temperature
+      const w = WEAR.find(x => c.apparent_temperature <= x[0]);
+      const labels = ["패딩", "코트", "니트", "가디건", "반팔"];
+      $("m-wear").hidden = false;
+      $("m-wear").innerHTML = `<div class="mlabel">오늘의 옷차림<em>체감 ${deg(c.apparent_temperature)}</em></div>
+        <div class="mwear"><b>${w[1]}</b><span>${w[2]}</span></div>
+        <div class="mband">${labels.map((_, i) => `<i class="${i === w[3] ? "on" : ""}"></i>`).join("")}</div>
+        <div class="mband-l">${labels.map((l, i) => `<span class="${i === w[3] ? "on" : ""}">${l}</span>`).join("")}</div>`;
+
+      // C: fine dust
+      if (wx.air && wx.air.pm10 != null) {
+        const g10 = pmGrade(wx.air.pm10, [30, 80, 150]), g25 = pmGrade(wx.air.pm2_5, [15, 35, 75]);
+        const cell = (name, g, v) => `<div><span>${name}</span><b><i class="dot" style="background:${GRADES[g][1]}"></i>${GRADES[g][0]}</b><small>${Math.round(v)} ㎍/㎥</small></div>`;
+        $("m-air").hidden = false;
+        $("m-air").innerHTML = `<div class="mlabel">미세먼지</div>
+          <div class="mair">${cell("미세먼지", g10, wx.air.pm10)}${cell("초미세먼지", g25, wx.air.pm2_5)}</div>
+          <p class="mtip">${Math.max(g10, g25) >= 2 ? "마스크를 챙기세요" : "마스크 없이 나가도 괜찮아요"}</p>`;
+      } else $("m-air").hidden = true;
+    }
+
+    // G: sleep record
+    const days = [];
+    for (let k = 6; k >= 0; k--) { const d = new Date(); d.setDate(d.getDate() - k); days.push(d); }
+    const bars = days.map((d, i) => {
+      const e = sleepLog.find(x => x.d === ymd(d)), h = e ? Math.max(6, Math.min(80, e.m / 600 * 80)) : 3;
+      return `<div><i class="${i === 6 && e ? "on" : ""}" style="height:${h}px"></i><span>${DAYS[wdIdx(d)]}</span></div>`;
+    }).join("");
+    const recent = sleepLog.filter(x => days.some(d => ymd(d) === x.d));
+    const avg = recent.length ? Math.round(recent.reduce((a, x) => a + x.m, 0) / recent.length) : 0;
+    const top = wakeInfo && wakeInfo.mins
+      ? `<div class="msleep-big">${durText(wakeInfo.mins)}</div>
+         <div class="mrow3"><div><span>잠든 시각</span><b>${clock(wakeInfo.bed)}</b></div><div><span>일어난 시각</span><b>${clock(wakeInfo.at)}</b></div><div><span>스누즈</span><b>${wakeInfo.snz}번</b></div></div>`
+      : `<p class="mmsg">${wakeInfo ? "잠든 시각을 알 수 없어서 오늘은 기록하지 못했어요." : "알람을 멈추면 지난밤 잔 시간이 여기 보여요."} 자기 전에 알람 켜기나 수면 타이머를 누르면 그 시각부터 재요.</p>`;
+    $("m-sleep").innerHTML = `<div class="mlabel">지난밤 수면<em>${avg ? `최근 평균 ${Math.floor(avg / 60)}시간 ${avg % 60}분` : ""}</em></div>${top}<div class="mbars">${bars}</div>`;
+  }
+
+  $("m-done").onclick = () => { view = "setup"; show(); scrollTo(0, 0); };
+  $("preview-morning").onclick = () => { if (previewing) $("test").click(); wakeInfo = null; locate(); openMorning(); };
+  $("scr-morning").addEventListener("click", e => { if (e.target.id === "m-retry") { loadWeather(); renderMorning(); } });
 
   // ---------- boot ----------
   syncOptions(); renderRows(); applyBg(); show();
